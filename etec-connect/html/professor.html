@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professor - ETEC Connect</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body onload="verificarAcesso('professor'); carregarDadosProfessor(); iniciarChat();">
+
+    <header class="topbar">
+        <button class="menu-btn" onclick="abrirMenu()" aria-label="Abrir menu"><i class="fas fa-bars"></i></button>
+        <div class="logo"><i class="fas fa-chalkboard-user"></i><h1>ETEC Connect</h1></div>
+        <div class="user-menu">
+            <img id="topbarFoto" class="topbar-avatar" src="backend/uploads/default-avatar.png" alt="Foto" onerror="this.src='backend/uploads/default-avatar.png'">
+            <span class="user-name" id="nomeProfessorTopo"></span>
+            <button class="perfil" onclick="sair()" aria-label="Sair"><i class="fas fa-sign-out-alt"></i></button>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-user">
+                <img id="sidebarFoto" class="sidebar-avatar" src="backend/uploads/default-avatar.png" alt="Foto" onerror="this.src='backend/uploads/default-avatar.png'">
+                <div><strong id="sidebarNome"></strong><small>Professor</small></div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="active" data-secao="inicio" onclick="mostrarSecaoProfessor('inicio'); return false;"><i class="fas fa-home"></i><span>Início</span></a>
+                <a href="#" data-secao="chamada" onclick="mostrarSecaoProfessor('chamada'); return false;"><i class="fas fa-check-circle"></i><span>Chamada</span></a>
+                <a href="#" data-secao="mencoes" onclick="mostrarSecaoProfessor('mencoes'); return false;"><i class="fas fa-star"></i><span>Lançar Menções</span></a>
+                <a href="#" data-secao="ocorrencias" onclick="mostrarSecaoProfessor('ocorrencias'); return false;"><i class="fas fa-exclamation-triangle"></i><span>Ocorrências</span></a>
+                <a href="#" data-secao="avisos" onclick="mostrarSecaoProfessor('avisos'); return false;"><i class="fas fa-bullhorn"></i><span>Avisos</span></a>
+                <a href="#" data-secao="eventos" onclick="mostrarSecaoProfessor('eventos'); return false;"><i class="fas fa-calendar-check"></i><span>Eventos</span></a>
+                <a href="#" data-secao="chat" onclick="mostrarSecaoProfessor('chat'); return false;"><i class="fas fa-comments"></i><span>Chat</span></a>
+                <a href="#" data-secao="perfil" onclick="mostrarSecaoProfessor('perfil'); return false;"><i class="fas fa-user"></i><span>Perfil</span></a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <!-- INÍCIO -->
+            <section id="secaoInicio" class="secao secao-ativa">
+                <div class="welcome-banner">
+                    <div class="welcome-text"><h1>Bem-vindo(a), <span id="nomeProfessor"></span>! 👋</h1><p>Gerencie suas turmas e alunos</p></div>
+                    <div class="welcome-icon"><i class="fas fa-chalkboard-user"></i></div>
+                </div>
+                <div class="stats-grid">
+                    <article class="stat-card" onclick="mostrarSecaoProfessor('chamada')"><i class="fas fa-check-circle"></i><h3 id="totalAlunosHoje">0</h3><p>Alunos Hoje</p></article>
+                    <article class="stat-card" onclick="mostrarSecaoProfessor('mencoes')"><i class="fas fa-star"></i><h3 id="totalMencoes">0</h3><p>Menções</p></article>
+                    <article class="stat-card" onclick="mostrarSecaoProfessor('ocorrencias')"><i class="fas fa-exclamation-triangle"></i><h3 id="totalOcorrencias">0</h3><p>Ocorrências</p></article>
+                    <article class="stat-card" onclick="mostrarSecaoProfessor('avisos')"><i class="fas fa-bullhorn"></i><h3 id="totalAvisos">0</h3><p>Avisos</p></article>
+                </div>
+                <div class="quick-actions">
+                    <h3><i class="fas fa-bolt"></i> Ações Rápidas</h3>
+                    <div class="action-buttons">
+                        <button onclick="mostrarSecaoProfessor('chamada')" class="btn-primary"><i class="fas fa-check-circle"></i> Chamada</button>
+                        <button onclick="mostrarSecaoProfessor('mencoes')" class="btn-primary"><i class="fas fa-star"></i> Lançar Menções</button>
+                        <button onclick="mostrarSecaoProfessor('ocorrencias')" class="btn-primary"><i class="fas fa-exclamation-triangle"></i> Ocorrência</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAMADA -->
+            <section id="secaoChamada" class="secao" style="display:none;">
+                <div class="section-header"><h2><i class="fas fa-check-circle"></i> Registrar Chamada</h2></div>
+                <div class="form-card">
+                    <div class="form-row">
+                        <div class="form-group"><label><i class="fas fa-book"></i> Disciplina</label><select id="disciplinaChamada" class="form-control" onchange="carregarAlunosChamada()"><option value="">Selecione</option><option value="Programação Web">💻 Programação Web</option><option value="Banco de Dados">🗄️ Banco de Dados</option></select></div>
+                        <div class="form-group"><label><i class="fas fa-users"></i> Turma</label><select id="turmaChamada" class="form-control" onchange="carregarAlunosChamada()"><option value="">Selecione</option><option value="DS-1M">DS - 1º Módulo</option><option value="DS-2M">DS - 2º Módulo</option></select></div>
+                        <div class="form-group"><label><i class="fas fa-calendar"></i> Data</label><input type="date" id="dataChamada" class="form-control"></div>
+                    </div>
+                    <button onclick="salvarChamada()" class="btn-primary">Salvar Chamada</button>
+                </div>
+                <div class="section-header"><h3><i class="fas fa-users"></i> Lista de Alunos</h3><div class="chamada-actions"><button onclick="marcarTodosPresentes()" class="btn-sm">Todos Presentes</button><button onclick="limparChamada()" class="btn-sm">Limpar</button></div></div>
+                <div id="listaAlunosChamada" class="students-list"><div class="empty-state"><i class="fas fa-users"></i><p>Selecione uma disciplina e turma</p></div></div>
+            </section>
+
+            <!-- MENÇÕES -->
+            <section id="secaoMencoes" class="secao" style="display:none;">
+                <div class="section-header"><h2><i class="fas fa-star"></i> Lançar Menções</h2></div>
+                <div class="form-card">
+                    <div class="form-row">
+                        <div class="form-group"><label><i class="fas fa-book"></i> Disciplina</label><select id="disciplinaMencao" class="form-control" onchange="carregarAlunosMencoes()"><option value="">Selecione</option><option value="Programação Web">💻 Programação Web</option><option value="Banco de Dados">🗄️ Banco de Dados</option></select></div>
+                        <div class="form-group"><label><i class="fas fa-users"></i> Turma</label><select id="turmaMencao" class="form-control" onchange="carregarAlunosMencoes()"><option value="">Selecione</option><option value="DS-1M">DS - 1º Módulo</option><option value="DS-2M">DS - 2º Módulo</option></select></div>
+                        <div class="form-group"><label><i class="fas fa-chart-line"></i> Bimestre</label><select id="bimestreMencao" class="form-control"><option value="1">1º</option><option value="2">2º</option><option value="3">3º</option><option value="4">4º</option></select></div>
+                    </div>
+                </div>
+                <div id="listaAlunosMencoes" class="students-list"><div class="empty-state"><i class="fas fa-users"></i><p>Selecione uma disciplina e turma</p></div></div>
+                <div class="section-header"><h3><i class="fas fa-history"></i> Menções Lançadas</h3><button onclick="carregarListaMencoes()" class="btn-sm">Atualizar</button></div>
+                <div id="listaMencoesProfessor" class="cards-list"><div class="empty-state"><i class="fas fa-star"></i><p>Nenhuma menção lançada</p></div></div>
+            </section>
+
+            <!-- OCORRÊNCIAS -->
+            <section id="secaoOcorrencias" class="secao" style="display:none;">
+                <div class="section-header"><h2><i class="fas fa-exclamation-triangle"></i> Registrar Ocorrência</h2></div>
+                <div class="form-card">
+                    <div class="form-row">
+                        <div class="form-group"><label><i class="fas fa-book"></i> Disciplina</label><select id="disciplinaOcorrencia" class="form-control" onchange="carregarAlunosOcorrencia()"><option value="">Selecione</option><option value="Programação Web">💻 Programação Web</option><option value="Banco de Dados">🗄️ Banco de Dados</option></select></div>
+                        <div class="form-group"><label><i class="fas fa-users"></i> Turma</label><select id="turmaOcorrencia" class="form-control" onchange="carregarAlunosOcorrencia()"><option value="">Selecione</option><option value="DS-1M">DS - 1º Módulo</option><option value="DS-2M">DS - 2º Módulo</option></select></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label><i class="fas fa-user"></i> Aluno</label><select id="alunoOcorrencia" class="form-control"><option value="">Selecione</option></select></div>
+                        <div class="form-group"><label><i class="fas fa-tag"></i> Tipo</label><select id="tipoOcorrencia" class="form-control"><option value="Comportamento">⚠️ Comportamento</option><option value="Baixo Rendimento">📉 Baixo Rendimento</option><option value="Falta de Material">📚 Falta de Material</option></select></div>
+                    </div>
+                    <div class="form-group"><label><i class="fas fa-align-left"></i> Descrição</label><textarea id="descricaoOcorrencia" class="form-control" rows="4" placeholder="Descreva a ocorrência..."></textarea></div>
+                    <button onclick="registrarOcorrencia()" class="btn-primary">Registrar</button>
+                </div>
+                <div class="section-header"><h3><i class="fas fa-list"></i> Últimas Ocorrências</h3><div class="filters-bar"><select id="filtroOcorrenciaStatus" class="form-control" onchange="carregarOcorrenciasProfessor()" style="width:150px;"><option value="todas">Todas</option><option value="pendente">Pendentes</option><option value="resolvido">Resolvidas</option></select></div></div>
+                <div id="listaOcorrenciasProfessor" class="cards-list"><div class="empty-state"><i class="fas fa-check-circle"></i><p>Nenhuma ocorrência</p></div></div>
+            </section>
+
+            <!-- AVISOS -->
+            <section id="secaoAvisos" class="secao" style="display:none;"><div class="section-header"><h2><i class="fas fa-bullhorn"></i> Avisos</h2></div><div id="listaAvisosProfessor" class="cards-list"></div></section>
+            <section id="secaoEventos" class="secao" style="display:none;"><div class="section-header"><h2><i class="fas fa-calendar-check"></i> Eventos</h2></div><div id="listaEventosProfessor" class="cards-list"></div></section>
+
+            <!-- CHAT -->
+            <section id="secaoChat" class="secao" style="display:none;"><div class="section-header"><h2><i class="fas fa-comments"></i> Chat com Coordenação</h2></div><div class="chat-container"><div class="chat-messages" id="chatMensagens"><div class="welcome-message"><i class="fas fa-comment-dots"></i><h4>Bem-vindo ao Chat!</h4><p>Envie sua primeira mensagem</p></div></div><div class="chat-input"><textarea id="mensagemChat" class="form-control" rows="2" placeholder="Digite sua mensagem..."></textarea><button onclick="enviarMensagemChat()" class="btn-send"><i class="fas fa-paper-plane"></i> Enviar</button></div></div></section>
+
+            <!-- PERFIL -->
+            <section id="secaoPerfil" class="secao" style="display:none;">
+                <div class="section-header"><h2><i class="fas fa-user"></i> Meu Perfil</h2></div>
+                <div class="profile-card">
+                    <div class="profile-photo"><img id="fotoPerfil" src="backend/uploads/default-avatar.png" alt="Foto" onerror="this.src='backend/uploads/default-avatar.png'"><button onclick="abrirUploadFoto()" class="btn-edit-photo"><i class="fas fa-camera"></i> Alterar Foto</button><input type="file" id="uploadFoto" accept="image/*" style="display:none;" onchange="atualizarFotoPerfil(this)"></div>
+                    <div class="profile-info">
+                        <div class="info-row"><span class="info-label"><i class="fas fa-user"></i> Nome:</span><span id="perfilNome"></span><button class="btn-edit" onclick="editarCampo('nome')"><i class="fas fa-edit"></i></button></div>
+                        <div class="info-row"><span class="info-label"><i class="fas fa-id-card"></i> Documento:</span><span id="perfilDoc"></span></div>
+                        <div class="info-row"><span class="info-label"><i class="fas fa-envelope"></i> E-mail:</span><span id="perfilEmail"></span><button class="btn-edit" onclick="editarCampo('email')"><i class="fas fa-edit"></i></button></div>
+                        <div class="info-row"><span class="info-label"><i class="fas fa-lock"></i> Senha:</span><span>••••••••</span><button class="btn-edit" onclick="alterarSenha()"><i class="fas fa-key"></i> Alterar</button></div>
+                    </div>
+                    <button onclick="sair()" class="btn-danger">Sair</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="editModal" class="modal" style="display:none;"><div class="modal-content"><span class="close" onclick="fecharModal()">&times;</span><h3>Editar</h3><label id="editLabel"></label><input type="text" id="editInput" class="form-control"><div class="modal-actions"><button onclick="salvarEdicao()" class="btn-primary">Salvar</button><button onclick="fecharModal()" class="btn-secondary">Cancelar</button></div></div></div>
+    <div id="senhaModal" class="modal" style="display:none;"><div class="modal-content"><span class="close" onclick="fecharSenhaModal()">&times;</span><h3>Alterar Senha</h3><div class="form-group"><label>Senha Atual</label><input type="password" id="senhaAtual" class="form-control"></div><div class="form-group"><label>Nova Senha</label><input type="password" id="novaSenha" class="form-control"></div><div class="form-group"><label>Confirmar</label><input type="password" id="confirmarSenha" class="form-control"></div><div class="modal-actions"><button onclick="salvarSenha()" class="btn-primary">Salvar</button><button onclick="fecharSenhaModal()" class="btn-secondary">Cancelar</button></div></div></div>
+    <div id="loadingOverlay" class="loading-overlay" style="display:none;"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i><p>Carregando...</p></div></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
